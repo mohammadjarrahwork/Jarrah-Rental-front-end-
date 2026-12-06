@@ -87,6 +87,10 @@ MySQL relational database</pre>
   </ul>
   <pre>router.post('/', authenticate, authorize('admin'), createCarHandler);</pre>
 
+  <h1>6. Role-aware account interface and Admin Management</h1>
+  <p>The navbar adapts to the signed-in role. Administrators see an <strong>Admin Account</strong> button and can open an account panel showing the full name, email, account ID, role, creation date, and a link to Admin Management. Customers see a <strong>User Account</strong> button with the same safe account information and retain customer actions such as Contact and My Contract. Passwords are never displayed.</p>
+  <p>The Admin Management page allows the administrator to add cars, search the collection by car name or model/brand/category, edit any car field including price, delete cars, change availability, and review or cancel customer bookings. The collection count updates as filters are applied.</p>
+
   <h1>6. CRUD, validation, and error handling</h1>
   <p>The cars resource provides create, read, update, and delete operations. Bookings provide create, read, update, and cancellation operations. Contact messages provide creation and administrator read/delete operations.</p>
   <p>Validation covers IDs, strings, email addresses, dates, non-negative prices, arrays of vehicle details, and booking status values. SQL uses placeholders to avoid concatenating user input into queries. The global error handler returns appropriate responses for duplicate records, foreign-key failures, check-constraint failures, authentication failures, and unexpected errors.</p>
@@ -122,13 +126,15 @@ JOIN cars c ON c.id = b.car_id;</pre>
   <div class="screen"><h1>11. Application screenshots - Cars</h1><img src="screenshots/cars.png" alt="Database-backed cars page"></div>
   <div class="screen"><h1>12. Application screenshots - Login</h1><img src="screenshots/login.png" alt="Login page"></div>
   <div class="screen"><h1>13. Application screenshots - Contract</h1><img src="screenshots/contract.png" alt="Rental contract page"></div>
-  <div class="screen"><h1>14. Application screenshots - Admin</h1><img src="screenshots/admin.png" alt="Administrator management page"></div>
+  <div class="screen"><h1>14. Application screenshots - Admin Management</h1><img src="screenshots/admin.png" alt="Administrator management page with collection search and edit controls"></div>
+  <div class="screen"><h1>15. Application screenshots - Admin Account</h1><img src="screenshots/admin-account.png" alt="Admin account panel showing administrator information"></div>
+  <div class="screen"><h1>16. Application screenshots - User Account</h1><img src="screenshots/user-account.png" alt="Customer account panel showing user information"></div>
 
-  <h1>15. Conclusion and future scope</h1>
+  <h1>17. Conclusion and future scope</h1>
   <p>The Phase 2 implementation converts the original static frontend into a database-backed web application. It demonstrates client-server communication, relational database integration, authentication, role-based authorization, CRUD operations, server-side validation, and error handling.</p>
   <p>Future improvements include booking date-overlap checking, payment processing, email booking confirmations, a customer booking-history dashboard, richer analytics, and automated production database migrations.</p>
 
-  <h1>16. Group contribution statement</h1>
+  <h1>18. Group contribution statement</h1>
   <table><tr><th>Member</th><th>Contribution</th></tr>
     <tr><td>Mohammad Jarrah</td><td>Frontend design and React integration; Node.js/Express API; authentication and role-based access control; MySQL schema, seed data, validation; testing, deployment preparation, and final report</td></tr>
   </table>

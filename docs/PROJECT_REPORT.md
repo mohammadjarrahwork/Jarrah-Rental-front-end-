@@ -48,6 +48,14 @@ router.post('/', authenticate, authorize('admin'), createCarHandler);
 
 The JWT identifies the user and role; `authorize('admin')` rejects unauthorized users with HTTP 403.
 
+## Role-aware account interface
+
+The navbar adapts to the signed-in role. Administrators see an **Admin Account** button and can open their account panel with the full name, email, account ID, role, creation date, and a link to Admin Management. Customers see a **User Account** button with the same safe account information and retain customer actions such as Contact and My Contract. Passwords are never displayed.
+
+## Admin Management features
+
+The administrator can add a car, search the collection by car name or by model/brand/category, edit any car field including its price, delete cars, manage availability, and review or cancel customer bookings. The collection count updates when filters are applied.
+
 ### Relational booking query
 
 ```sql
@@ -72,6 +80,8 @@ JOIN cars c ON c.id = b.car_id;
 - `docs/screenshots/login.png`
 - `docs/screenshots/contract.png`
 - `docs/screenshots/admin.png`
+- `docs/screenshots/admin-account.png`
+- `docs/screenshots/user-account.png`
 
 The screenshots should be captured from the running Phase 2 application after starting MySQL, the backend, and the frontend. They are submission evidence, not replacement documentation.
 

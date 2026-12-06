@@ -7,5 +7,7 @@ The current UI captures are included in this folder and are referenced by the Ph
 3. Signup or Login page
 4. Generated Contract page
 5. Admin management page
+6. Admin Account panel
+7. User Account panel
 
 The final report references these files as submission evidence.

@@ -138,7 +138,7 @@ Deployment has not been claimed as complete: it must still be performed and test
 
 ## Screenshots
 
-The original Phase 1 visual report is preserved at [`DR.FOUAD Report Project(Front-end).pdf`](<DR.FOUAD Report Project(Front-end).pdf>). Before final submission, capture the running Phase 2 Home, Cars, Login, Contract, and Admin screens and place them in `docs/screenshots/`; the report checklist is in [`docs/PROJECT_REPORT.md`](docs/PROJECT_REPORT.md).
+Before final submission, capture the running Phase 2 Home, Cars, Login, Contract, and Admin screens and place them in `docs/screenshots/`; the report checklist is in [`docs/PROJECT_REPORT.md`](docs/PROJECT_REPORT.md).
 
 ## Report and contribution statement
 

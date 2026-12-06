@@ -31,7 +31,7 @@ The repository contains the deployment workflows, but production hosting require
 
 ## Final submission checks
 
-- Replace the contribution statement placeholders with the actual group member names.
+- Confirm the solo contribution statement names Mohammad Jarrah as the project contributor.
 - Include the final GitHub repository URL, GitHub Pages URL, and Render URL in the submission.
 - Re-capture the screenshots after live database/API verification if the displayed data differs from the included UI captures.
 - Submit `docs/CSCI426_Project_Phase2_JARRAH_Rental_Report.pdf` with the repository link.

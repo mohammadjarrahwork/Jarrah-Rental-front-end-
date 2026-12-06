@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { cancelBooking, createCar, deleteCar, getBookings, getCars, updateCar } from '../services/api';
 
 const emptyCar = { brand: '', category: '', name: '', imageUrl: '', altText: '', pricePerDay: '', details: '', isAvailable: true };
@@ -8,8 +8,22 @@ function Admin() {
   const [bookings, setBookings] = useState([]);
   const [form, setForm] = useState(emptyCar);
   const [editingId, setEditingId] = useState(null);
+  const [nameSearch, setNameSearch] = useState('');
+  const [modelSearch, setModelSearch] = useState('');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
+
+  const filteredCars = useMemo(() => {
+    const nameQuery = nameSearch.trim().toLowerCase();
+    const modelQuery = modelSearch.trim().toLowerCase();
+
+    return cars.filter((car) => {
+      const matchesName = !nameQuery || car.name.toLowerCase().includes(nameQuery);
+      const modelText = `${car.brand} ${car.name} ${car.category}`.toLowerCase();
+      const matchesModel = !modelQuery || modelText.includes(modelQuery);
+      return matchesName && matchesModel;
+    });
+  }, [cars, modelSearch, nameSearch]);
 
   const loadData = useCallback(async () => {
     const [carsData, bookingsData] = await Promise.all([getCars(), getBookings()]);
@@ -98,8 +112,20 @@ function Admin() {
         </form>
       </section>
       <section className="admin-panel">
-        <h3>Fleet ({cars.length})</h3>
-        <div className="admin-list">{cars.map((car) => <div className="admin-list-item" key={car.id}>
+        <h3>Our Collection ({filteredCars.length}{filteredCars.length !== cars.length ? ` of ${cars.length}` : ''})</h3>
+        <div className="admin-search-controls">
+          <label>
+            Search by car name
+            <input type="search" value={nameSearch} placeholder="Example: BMW M5" onChange={(event) => setNameSearch(event.target.value)} />
+          </label>
+          <label>
+            Search by model or brand
+            <input type="search" value={modelSearch} placeholder="Example: BMW, SUV, or M5" onChange={(event) => setModelSearch(event.target.value)} />
+          </label>
+          {(nameSearch || modelSearch) && <button type="button" className="clear-admin-search" onClick={() => { setNameSearch(''); setModelSearch(''); }}>Clear Search</button>}
+        </div>
+        {filteredCars.length === 0 && <p className="status-message">No cars match your search.</p>}
+        <div className="admin-list">{filteredCars.map((car) => <div className="admin-list-item" key={car.id}>
           <span><strong>{car.name}</strong><br />${Number(car.pricePerDay).toFixed(2)}/day</span>
           <span><button type="button" onClick={() => editCar(car)}>Edit</button><button type="button" onClick={() => removeCar(car.id)}>Delete</button></span>
         </div>)}</div>

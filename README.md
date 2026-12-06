@@ -142,7 +142,7 @@ The original Phase 1 visual report is preserved at [`DR.FOUAD Report Project(Fro
 
 ## Report and contribution statement
 
-Use [`docs/PROJECT_REPORT.md`](docs/PROJECT_REPORT.md) for the technologies section, architecture explanation, code snippets, testing evidence, conclusion, future scope, screenshot checklist, and group contribution statement. The generated Phase 2 report is [`CSCI426_Project_Phase2_JARRAH_Rental_Report.pdf`](docs/CSCI426_Project_Phase2_JARRAH_Rental_Report.pdf). Replace the member placeholders with the group's actual names before submission.
+Use [`docs/PROJECT_REPORT.md`](docs/PROJECT_REPORT.md) for the technologies section, architecture explanation, code snippets, testing evidence, conclusion, future scope, screenshot checklist, and contribution statement. The generated Phase 2 report is [`CSCI426_Project_Phase2_JARRAH_Rental_Report.pdf`](docs/CSCI426_Project_Phase2_JARRAH_Rental_Report.pdf).
 
 The GitHub Pages workflow is in [`.github/workflows/deploy-frontend.yml`](.github/workflows/deploy-frontend.yml), and backend tests run through [`.github/workflows/backend-ci.yml`](.github/workflows/backend-ci.yml). These workflows require the repository to be pushed to GitHub and the Pages environment/secrets to be configured.
 

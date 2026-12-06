@@ -12,6 +12,7 @@ const publicUser = (user) => ({
   fullName: user.full_name,
   email: user.email,
   role: user.role,
+  createdAt: user.created_at,
 });
 
 router.post('/signup', asyncHandler(async (request, response) => {
@@ -23,7 +24,7 @@ router.post('/signup', asyncHandler(async (request, response) => {
     'INSERT INTO users (full_name, email, password_hash) VALUES (?, ?, ?)',
     [fullName, email, passwordHash],
   );
-  const result = await query('SELECT id, full_name, email, role FROM users WHERE id = ?', [insertResult.insertId]);
+  const result = await query('SELECT id, full_name, email, role, created_at FROM users WHERE id = ?', [insertResult.insertId]);
   const user = publicUser(result.rows[0]);
   response.status(201).json({ data: { user, token: createToken(user) }, message: 'Account created successfully.' });
 }));
@@ -41,7 +42,7 @@ router.post('/login', asyncHandler(async (request, response) => {
 }));
 
 router.get('/me', authenticate, asyncHandler(async (request, response) => {
-  const result = await query('SELECT id, full_name, email, role FROM users WHERE id = ?', [request.user.sub]);
+  const result = await query('SELECT id, full_name, email, role, created_at FROM users WHERE id = ?', [request.user.sub]);
   if (!result.rows[0]) throw new AppError('User account was not found.', 404);
   response.json({ data: { user: publicUser(result.rows[0]) } });
 }));

@@ -30,7 +30,7 @@ function Contact() {
       <h2>Contact Us</h2>
       <p>We would love to hear from you. Get in touch with us today!</p>
       <div style={{ margin: '2rem 0' }}>
-        <p><strong>Email:</strong> <a href="mailto:JARRAHRental@gmail.com">JARRAHRental@gmail.com</a></p>
+        <p><strong>Email:</strong> <a href="mailto:jarrahrental1@gmail.com">jarrahrental1@gmail.com</a></p>
         <p><strong>Phone Number:</strong> +961 123 456 789</p>
       </div>
       <form onSubmit={handleSubmit}>

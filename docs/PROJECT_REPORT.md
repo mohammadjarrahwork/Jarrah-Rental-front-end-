@@ -78,13 +78,8 @@ Future improvements could include online payment processing, email booking confi
 
 ## Group contribution statement
 
-Replace the member labels below with the group members' actual names before submitting to Google Classroom.
-
 | Member | Contribution |
 | --- | --- |
-| Member 1 | Frontend design preservation and React page integration |
-| Member 2 | Node.js API, authentication, and RBAC |
-| Member 3 | MySQL schema, seed data, and validation |
-| Member 4 | Testing, deployment preparation, README, and report |
+| Mohammad Jarrah | Frontend design and React integration; Node.js/Express API; authentication and RBAC; MySQL schema, seed data, validation; testing, deployment preparation, and final report |
 
 Replace the placeholders with the group’s actual names and contributions before submission.

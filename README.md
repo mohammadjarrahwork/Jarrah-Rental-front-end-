@@ -144,6 +144,11 @@ Before final submission, capture the running Phase 2 Home, Cars, Login, Contract
 
 Use [`docs/PROJECT_REPORT.md`](docs/PROJECT_REPORT.md) for the technologies section, architecture explanation, code snippets, testing evidence, conclusion, future scope, screenshot checklist, and contribution statement. The generated Phase 2 report is [`CSCI426_Project_Phase2_JARRAH_Rental_Report.pdf`](docs/CSCI426_Project_Phase2_JARRAH_Rental_Report.pdf).
 
+Project links:
+
+- GitHub repository: https://github.com/mohammadjarrahwork/Jarrah-Rental-front-end-
+- Local website: http://localhost:5173/
+
 The GitHub Pages workflow is in [`.github/workflows/deploy-frontend.yml`](.github/workflows/deploy-frontend.yml), and backend tests run through [`.github/workflows/backend-ci.yml`](.github/workflows/backend-ci.yml). These workflows require the repository to be pushed to GitHub and the Pages environment/secrets to be configured.
 
 See [`docs/DEPLOYMENT_CHECKLIST.md`](docs/DEPLOYMENT_CHECKLIST.md) for the remaining GitHub Pages, Render, hosted-MySQL, and final-submission steps.

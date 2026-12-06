@@ -4,6 +4,13 @@
 
 JARRAH Rental is a full-stack car-rental application. The React frontend preserves the Phase 1 design and communicates with a Node.js/Express REST API. MySQL managed locally through XAMPP/phpMyAdmin stores users, cars, bookings, and contact messages. Customers authenticate before booking, while administrator routes are protected by role-based access control.
 
+## Project links
+
+- GitHub source repository: https://github.com/mohammadjarrahwork/Jarrah-Rental-front-end-
+- Local website: http://localhost:5173/
+
+The website address is the local development URL and works when the frontend is running on the project computer.
+
 ## Requirements coverage
 
 The Phase 2 implementation covers the mandatory backend, database, authentication, authorization, validation, error handling, and relational-data requirements. The optional administrator dashboard is also implemented. Deployment must still be completed using the actual group GitHub and Render/Railway accounts before submission.

@@ -1,0 +1,15 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: jarrah-rental-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: jarrah_rental
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306"
+    volumes:
+      - jarrah-rental-mysql-data:/var/lib/mysql
+
+volumes:
+  jarrah-rental-mysql-data:

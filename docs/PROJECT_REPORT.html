@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>JARRAH Rental - CSCI426 Phase 2 Report</title>
+  <style>
+    @page { size: A4; margin: 16mm; }
+    :root { color: #172033; font-family: Arial, sans-serif; }
+    body { line-height: 1.45; font-size: 10.5pt; margin: 0; }
+    h1, h2 { color: #123b66; }
+    h1 { border-bottom: 2px solid #2d6a9f; padding-bottom: 5pt; page-break-before: always; }
+    h1.cover-title { border: 0; page-break-before: auto; font-size: 30pt; margin-bottom: 5pt; }
+    h2 { border-bottom: 1px solid #c7d6e4; padding-bottom: 4pt; }
+    h3 { color: #174f7c; }
+    .cover { min-height: 250mm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; page-break-after: always; }
+    .cover p { margin: 3pt; }
+    .small { color: #566575; font-size: 9pt; }
+    .note { background: #fff7df; border-left: 4px solid #d69b00; padding: 8pt 10pt; }
+    .ok { color: #176b3a; font-weight: bold; }
+    table { width: 100%; border-collapse: collapse; margin: 8pt 0 14pt; }
+    th, td { border: 1px solid #c8d4df; padding: 6pt; text-align: left; vertical-align: top; }
+    th { background: #eaf2f8; color: #123b66; }
+    pre { background: #f3f6f8; border: 1px solid #d8e0e6; padding: 8pt; white-space: pre-wrap; font: 8.5pt Consolas, monospace; }
+    .screen { page-break-before: always; text-align: center; }
+    .screen img { max-width: 100%; max-height: 235mm; object-fit: contain; border: 1px solid #c8d4df; }
+    ul { padding-left: 20pt; }
+    li { margin: 3pt 0; }
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <h1 class="cover-title">JARRAH Rental</h1>
+    <h2>CSCI426 Advanced Web Programming - Project Phase 2</h2>
+    <p><strong>Frontend:</strong> React 19, Vite, React Router</p>
+    <p><strong>Backend:</strong> Node.js, Express, JWT, bcryptjs</p>
+    <p><strong>Database:</strong> MySQL 8 with relational foreign keys</p>
+    <p><strong>Deployment targets:</strong> GitHub Pages and Render</p>
+    <p class="small">Updated project report prepared for the Fall 2026-2027 Phase 2 requirements.</p>
+  </section>
+
+  <h1>1. Project overview</h1>
+  <p>JARRAH Rental is a full-stack car-rental application. Customers can register, log in, browse database-backed vehicles, create bookings, generate rental contracts, and send contact messages. Administrators can manage the fleet and review or cancel bookings through protected routes.</p>
+  <p>The Phase 2 implementation extends the original React/Vite frontend with a Node.js/Express REST API and MySQL persistence. The frontend communicates with the API using JSON requests and JWT bearer authentication.</p>
+
+  <h1>2. Technologies used</h1>
+  <table><tr><th>Area</th><th>Technology</th><th>Purpose</th></tr>
+    <tr><td>Frontend</td><td>React 19, React Router, Vite, CSS</td><td>Single-page user interface and navigation</td></tr>
+    <tr><td>Backend</td><td>Node.js, Express</td><td>REST API, routing, request handling</td></tr>
+    <tr><td>Authentication</td><td>bcryptjs, JSON Web Tokens</td><td>Password hashing, login sessions, authorization</td></tr>
+    <tr><td>Database</td><td>MySQL 8, mysql2</td><td>Persistent relational data storage</td></tr>
+    <tr><td>Security</td><td>Helmet, CORS, express-rate-limit</td><td>HTTP headers, origins, and authentication rate limiting</td></tr>
+    <tr><td>Testing</td><td>Node built-in test runner, ESLint</td><td>Backend logic tests and frontend static analysis</td></tr>
+    <tr><td>Deployment preparation</td><td>GitHub Actions, GitHub Pages, Render configuration</td><td>Frontend and backend deployment workflows</td></tr>
+  </table>
+
+  <h1>3. System architecture</h1>
+  <p>The browser renders the React frontend. The frontend API client sends requests to the Express server. The server validates input, authenticates users, applies role permissions, performs parameterized SQL queries, and returns JSON responses. MySQL stores users, cars, bookings, and contact messages.</p>
+  <pre>React/Vite frontend
+        |
+        | JSON + JWT bearer token
+        v
+Node.js / Express REST API
+        |
+        | mysql2 parameterized queries
+        v
+MySQL relational database</pre>
+
+  <h1>4. Database design</h1>
+  <p>The schema is defined in <code>backend/schema.sql</code> and initialized with <code>backend/src/db/init.js</code>. The database contains four related entities:</p>
+  <table><tr><th>Table</th><th>Important fields</th><th>Relationship</th></tr>
+    <tr><td>users</td><td>id, full_name, email, password_hash, role</td><td>One user can have many bookings and contact messages</td></tr>
+    <tr><td>cars</td><td>id, brand, category, name, price_per_day, is_available</td><td>One car can appear in many bookings</td></tr>
+    <tr><td>bookings</td><td>user_id, car_id, dates, prices, status</td><td>Belongs to one user and one car through foreign keys</td></tr>
+    <tr><td>contact_messages</td><td>user_id, name, email, message</td><td>May optionally belong to an authenticated user</td></tr>
+  </table>
+  <p>Primary keys, unique constraints, foreign keys, indexes, enum values, and database check constraints are included. The seed script provides the initial vehicle fleet.</p>
+
+  <h1>5. Authentication and role-based access control</h1>
+  <ul>
+    <li>Signup validates the name, email, and password, then stores a bcrypt password hash.</li>
+    <li>Login verifies the password and returns a short-lived JWT.</li>
+    <li>The authentication middleware verifies the bearer token before protected requests.</li>
+    <li>Customer users can manage their own bookings.</li>
+    <li>Admin users can manage cars, view all bookings, list users, and manage contact messages.</li>
+  </ul>
+  <pre>router.post('/', authenticate, authorize('admin'), createCarHandler);</pre>
+
+  <h1>6. CRUD, validation, and error handling</h1>
+  <p>The cars resource provides create, read, update, and delete operations. Bookings provide create, read, update, and cancellation operations. Contact messages provide creation and administrator read/delete operations.</p>
+  <p>Validation covers IDs, strings, email addresses, dates, non-negative prices, arrays of vehicle details, and booking status values. SQL uses placeholders to avoid concatenating user input into queries. The global error handler returns appropriate responses for duplicate records, foreign-key failures, check-constraint failures, authentication failures, and unexpected errors.</p>
+
+  <h1>7. Important code snippets</h1>
+  <h2>Password hashing</h2>
+  <pre>const passwordHash = await bcrypt.hash(password, 12);</pre>
+  <h2>Relational booking query</h2>
+  <pre>SELECT b.id, u.full_name, c.name, b.pickup_date, b.return_date
+FROM bookings b
+JOIN users u ON u.id = b.user_id
+JOIN cars c ON c.id = b.car_id;</pre>
+  <h2>Parameterized insert</h2>
+  <pre>await query(
+  'INSERT INTO users (full_name, email, password_hash) VALUES (?, ?, ?)',
+  [fullName, email, passwordHash],
+);</pre>
+
+  <h1>8. Testing and verification</h1>
+  <ul>
+    <li class="ok">Backend unit tests: 5 passing tests.</li>
+    <li class="ok">Frontend ESLint: passed.</li>
+    <li class="ok">Local project history documents database/API checks, authentication, booking creation, relationships, and protected routes.</li>
+    <li>Production deployment testing must be repeated after GitHub Pages and Render are configured.</li>
+  </ul>
+  <p class="note">The visual screenshots in this report document the React application screens. The final demonstration should be repeated with the group's live MySQL/API environment and production URLs.</p>
+
+  <h1>9. Deployment and repository</h1>
+  <p>The repository includes a GitHub Pages workflow at <code>.github/workflows/deploy-frontend.yml</code>, a backend test workflow at <code>.github/workflows/backend-ci.yml</code>, and Render configuration in <code>render.yaml</code>. The deployment workflows require the group repository, GitHub Pages settings, environment secrets, and a hosted MySQL-compatible database to be configured by the group.</p>
+
+  <div class="screen"><h1>10. Application screenshots - Home</h1><img src="screenshots/home.png" alt="JARRAH Rental home page"></div>
+  <div class="screen"><h1>11. Application screenshots - Cars</h1><img src="screenshots/cars.png" alt="Database-backed cars page"></div>
+  <div class="screen"><h1>12. Application screenshots - Login</h1><img src="screenshots/login.png" alt="Login page"></div>
+  <div class="screen"><h1>13. Application screenshots - Contract</h1><img src="screenshots/contract.png" alt="Rental contract page"></div>
+  <div class="screen"><h1>14. Application screenshots - Admin</h1><img src="screenshots/admin.png" alt="Administrator management page"></div>
+
+  <h1>15. Conclusion and future scope</h1>
+  <p>The Phase 2 implementation converts the original static frontend into a database-backed web application. It demonstrates client-server communication, relational database integration, authentication, role-based authorization, CRUD operations, server-side validation, and error handling.</p>
+  <p>Future improvements include booking date-overlap checking, payment processing, email booking confirmations, a customer booking-history dashboard, richer analytics, and automated production database migrations.</p>
+
+  <h1>16. Group contribution statement</h1>
+  <p class="note">Replace the member labels below with the group's actual names before submission.</p>
+  <table><tr><th>Member</th><th>Contribution</th></tr>
+    <tr><td>Member 1</td><td>Frontend design preservation and React page integration</td></tr>
+    <tr><td>Member 2</td><td>Node.js API, authentication, and role-based access control</td></tr>
+    <tr><td>Member 3</td><td>MySQL schema, seed data, relationships, and validation</td></tr>
+    <tr><td>Member 4</td><td>Testing, deployment preparation, README, and report</td></tr>
+  </table>
+</body>
+</html>

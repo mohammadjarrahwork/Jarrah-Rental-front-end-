@@ -925,3 +925,71 @@ main b {
     margin: 10mm;
   }
 }
+
+/* ========================================
+   PHASE 2 APPLICATION STATES AND ADMIN UI
+   ======================================== */
+.status-message,
+.success-message,
+.error-message {
+  max-width: 900px;
+  margin: 1rem auto;
+  padding: 0.9rem 1.2rem;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.status-message { background: rgba(74, 144, 226, 0.15); color: var(--light-gray); }
+.success-message { background: rgba(16, 185, 129, 0.18); color: #a7f3d0; }
+.error-message { background: rgba(209, 0, 47, 0.2); color: #fecdd3; }
+
+button:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+nav .nav-logout {
+  padding: 0.8rem 1.6rem;
+  background: transparent;
+  color: var(--text-white);
+  border: 2px solid transparent;
+  border-radius: 6px;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+nav .nav-logout:hover {
+  background: var(--soft-blue);
+  border-color: var(--accent-light);
+  box-shadow: 0 8px 16px rgba(74, 144, 226, 0.3);
+}
+
+.auth-page { max-width: 760px; }
+.auth-link { text-align: center; }
+.auth-link a { color: var(--accent-light); }
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(320px, 1.4fr);
+  gap: 2rem;
+  align-items: start;
+  margin-top: 2rem;
+}
+
+.admin-panel {
+  background: var(--primary-blue);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  margin-top: 2rem;
+}
+
+.admin-panel form { margin: 1rem 0 0; padding: 0; background: transparent; box-shadow: none; }
+.checkbox-label { flex-direction: row; align-items: center; gap: 0.6rem; }
+.checkbox-label input { width: auto; }
+.admin-list { display: grid; gap: 0.8rem; max-height: 600px; overflow: auto; }
+.admin-list-item { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.9rem; border: 1px solid rgba(74, 144, 226, 0.3); border-radius: 8px; background: rgba(255, 255, 255, 0.06); }
+.admin-list-item button { padding: 0.45rem 0.75rem; margin-left: 0.4rem; font-size: 0.85rem; }
+.booking-admin-panel { margin-top: 2rem; }
+
+@media (max-width: 768px) {
+  .admin-grid { grid-template-columns: 1fr; }
+  .admin-list-item { align-items: flex-start; flex-direction: column; }
+}
